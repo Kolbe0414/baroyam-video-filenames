@@ -27,6 +27,8 @@
 #meta-stage-nav[hidden]{display:none}.meta-workflow{margin:0 0 24px;padding:22px;background:#fff;border:1px solid #dce5d5;border-radius:14px}.meta-stage-heading h2{font-size:18px;letter-spacing:-.5px;margin:0 0 8px}.meta-stage-heading p{font-size:14px;line-height:1.8;color:#627659;margin:0 0 18px}.meta-stage-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.meta-stage-tabs button{display:flex;align-items:center;gap:10px;background:#f7f9f3;border:1px solid #dfe7d7;border-radius:9px;text-align:left;padding:15px 13px;font-size:14px;min-height:60px}.meta-stage-tabs button.selected{border-color:#3c6c3d;background:#edf5e4;color:#315832}.meta-stage-tabs button>span{display:grid;place-items:center;width:27px;height:27px;background:#e6ecdf;border-radius:50%;color:#697f57;font-size:13px;flex:none}.meta-stage-tabs button.selected>span{background:#315e43;color:white}.meta-stage-tabs strong{font-weight:600;line-height:1.6}.meta-stage-actions{display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid #e5ebdc;margin-top:22px;padding-top:19px}.meta-stage-actions span{font-size:13px;color:#6f8060}.meta-stage-actions button{font-size:14px;padding:11px 14px}.meta-result-list{margin-top:15px;display:grid;gap:12px}.meta-result-item{padding:14px;border:1px solid #e2e9da;border-radius:9px;background:#fbfcf9}.meta-result-item.active{border-color:#98b381;background:#f1f7ea}.meta-result-item-head{display:flex;align-items:center;justify-content:space-between;gap:10px}.meta-result-item-head strong{font-size:14px;font-weight:600;color:#375332}.meta-result-item p{font-size:14px;line-height:1.9;overflow-wrap:anywhere;margin:10px 0 0;color:#44573b}.meta-result-item .icon-button{width:32px;height:32px}.meta-rule-note{font-size:13px;line-height:1.9;color:#657a55;margin:17px 0 0}.meta-naming-note{font-size:13px;line-height:1.9;color:#c2d5b5;margin:0 0 16px}.app-shell:has(#meta-stage-nav:not([hidden])) .field-label{font-size:14px}.app-shell:has(#meta-stage-nav:not([hidden])) .combo input,.app-shell:has(#meta-stage-nav:not([hidden])) .date-button{font-size:15px}.app-shell:has(#meta-stage-nav:not([hidden])) .field-hint{font-size:12px}.app-shell:has(#meta-stage-nav:not([hidden])) .include-toggle{font-size:12px}.app-shell:has(#meta-stage-nav:not([hidden])) .field-label{align-items:flex-start;min-height:27px}.app-shell:has(#meta-stage-nav:not([hidden])) .form-intro{font-size:14px;line-height:1.8}.app-shell:has(#meta-stage-nav:not([hidden])) .form-tip p{font-size:12px}.app-shell:has(#meta-stage-nav:not([hidden])) .copy-button{font-size:14px}
 @media(max-width:720px){.meta-workflow{padding:17px}.meta-stage-tabs{gap:7px}.meta-stage-tabs button{display:grid;justify-items:start;gap:7px;font-size:13px;padding:12px 9px}.meta-stage-tabs button>span{width:23px;height:23px}.meta-stage-heading p{font-size:13px}.app-shell:has(#meta-stage-nav:not([hidden])) .fields-grid{grid-template-columns:1fr}.meta-result-item p{font-size:14px}}
 
+
+.edit-row button.option-save{width:auto;min-width:48px;background:#edf5e5;color:#426b32;font-size:11px;padding:0 9px}.edit-row button.option-save:hover{background:#dceccc;color:#2e592b}.result-version-tools{display:flex;align-items:center;gap:7px;min-width:0}.result-version-tools select{min-width:110px}.version-list-edit{display:grid;place-items:center;flex:none;width:29px;height:32px;border:1px solid #688267;background:#244e40;color:#c2dcab;border-radius:5px}.version-list-edit .icon{width:15px;height:15px}.version-list-edit:hover{background:#315f4c}.extension-row{flex-wrap:wrap}.extension-row .field-edit{min-width:24px;min-height:28px}
 </style>
 </head>
 <body>
@@ -96,10 +98,10 @@
     worker: ['김재민'], camera: ['a7C2'],
     meta_product: ['홀떡피자','쫀득란빵','잡채랑','밥카츠','오꾸밥','이응떡볶이','아미아미','짜장카레밥','방구석포차'],
     meta_phase: ['테스트','위너'],meta_audience:['오픈','타겟'],meta_objective:['판매','트래픽'],
-    meta_promotion:['비밀링크'],meta_media:['이미지','영상'],meta_creative:['제품소개','조리과정','시즐','후킹']
+    meta_promotion:['비밀링크'],meta_media:['이미지','영상'],meta_creative:['제품소개','조리과정','시즐','후킹'],extension_video:['.mp4','.mov','.mxf'],extension_project:['.prproj']
   };
   const labels = {date:'날짜',brand:'브랜드명',category:'촬영 유형',middle:'중간설명',final:'최종설명',title:'제목',appeal:'주소구',b:'B 코드',h:'H 코드',c:'C 코드',version:'버전',worker:'작업자',camera:'촬영 기기'};
-  Object.assign(labels,{meta_product:'제품명',meta_phase:'테스트 / 위너',meta_audience:'오픈 / 타겟',meta_objective:'판매 / 트래픽',meta_promotion:'프로모션명',meta_media:'소재 유형',meta_creative:'소재명',meta_targeting:'타겟·목적'});
+  Object.assign(labels,{meta_product:'제품명',meta_phase:'테스트 / 위너',meta_audience:'오픈 / 타겟',meta_objective:'판매 / 트래픽',meta_promotion:'프로모션명',meta_media:'소재 유형',meta_creative:'소재명',meta_targeting:'타겟·목적',extension_video:'파일 확장자',extension_project:'프로젝트 확장자'});
   const metaStages={campaign:{title:'캠페인 이름',short:'캠페인',badge:'CAMPAIGN'},set:{title:'세트 이름',short:'세트',badge:'AD SET'},creative:{title:'소재 이름',short:'소재',badge:'CREATIVE'}};
   const templates = {folder:['date','brand'],color:['brand','category','middle','final'],project:['date','brand','title','worker'],meta:['date','meta_product','meta_phase','meta_audience','meta_objective','meta_promotion','meta_media','meta_creative']};
   const clone = obj => JSON.parse(JSON.stringify(obj));
@@ -118,7 +120,7 @@
     return String(value??'').normalize('NFC').replace(/[\\/:*?"<>|\x00-\x1f\x7f]/g,'-').replace(/_/g,'-').replace(/\s+/g,' ').trim().replace(/^[. ]+|[. ]+$/g,'');
   }
   function getInitial() {
-    return {schemaVersion:4,metaStage:'campaign',options:clone(defaults),labels:clone(labels),templates:clone(templates),included:{folder:{},color:{},project:{},meta:{}},values:Object.fromEntries(Object.entries(defaults).map(([k,v])=>[k,v[0]])),cameras:['a7C2'],extensions:{folder:'',color:'',project:'',meta:''},type:'folder',history:[]};
+    return {schemaVersion:5,metaStage:'campaign',options:clone(defaults),labels:clone(labels),templates:clone(templates),included:{folder:{},color:{},project:{},meta:{}},values:Object.fromEntries(Object.entries(defaults).map(([k,v])=>[k,v[0]])),cameras:['a7C2'],extensions:{folder:'',color:'',project:'',meta:''},type:'folder',history:[]};
   }
   function validateSettings(input) {
     if(!input||typeof input!=='object'||!input.options||!input.labels||!input.templates)throw Error('설정 파일의 형식이 올바르지 않아요.');
@@ -129,6 +131,7 @@
       data.templates.meta=clone(templates.meta);
       data.included={...(data.included||{}),meta:{}};
     }
+    for(const key of ['extension_video','extension_project'])if(!Object.hasOwn(data.options,key)){data.options[key]=clone(defaults[key]);data.labels[key]=labels[key];}
     const base=getInitial(),keys=Object.keys(data.options);
     if(keys.length>75)throw Error('선택 항목은 최대 75개까지 만들 수 있어요.');
     for(const k of keys){
@@ -144,6 +147,7 @@
     for(const k of keys){base.options[k]=[...new Set(data.options[k].map(v=>v.trim()).filter(Boolean))];base.labels[k]=data.labels[k].trim();base.values[k]=base.options[k][0]||'';}
     if((data.schemaVersion||1)<2)for(const version of defaults.version.slice(5))if(!base.options.version.includes(version))base.options.version.push(version);
     base.templates=Object.fromEntries(Object.entries(data.templates).filter(([mode])=>Object.hasOwn(templates,mode)).map(([mode,fields])=>[mode,fields.filter(k=>k!=='version')]));
+    for(const key of ['version','extension_video','extension_project'])base.options[key]=[...new Set(base.options[key].flatMap(v=>{try{return [normalizeOption(key,v)];}catch(e){if((data.schemaVersion||1)>=5)throw e;return [];}}))];
     base.metaStage=Object.hasOwn(metaStages,data.metaStage)?data.metaStage:'campaign';
     if(legacy&&typeof data.values?.brand==='string')base.values.meta_product=data.values.brand;
     base.extensions.meta='';
@@ -206,7 +210,48 @@
     for(const record of history){const info=versionInfo(record);if(info.baseName===key)maximum=Math.max(maximum,info.version);}
     return formatVersion(maximum+1);
   }
-  function versionChoices(history,baseName,suggested,selected){
+function normalizeOption(key,raw){
+  let value=String(raw??'').trim();
+  if(!value)throw Error('항목 내용을 입력해 주세요.');
+  if(value.length>150)throw Error('선택 항목은 150자 이하로 입력해 주세요.');
+  if(key==='version'){const number=parseVersion(value);if(!number)throw Error('버전은 v01, v02처럼 숫자로 입력해 주세요.');return formatVersion(number);}
+  if(key==='extension_video'||key==='extension_project'){
+    if(!value.startsWith('.'))value='.'+value;
+    if(!/^\.[a-z0-9][a-z0-9._-]{0,29}$/i.test(value))throw Error('확장자는 .mp4처럼 입력해 주세요.');
+  }
+  return value;
+}
+function synchronizeOptionSelection(state,key,old,value){
+  if(state.values[key]===old)state.values[key]=value;
+  if(key==='camera')state.cameras=state.cameras.flatMap(v=>v===old?(value?[value]:[]):[v]);
+  if(key==='extension_video')for(const type of ['color'])if(state.extensions[type]===old)state.extensions[type]=value||'';
+  if(key==='extension_project'&&state.extensions.project===old)state.extensions.project=value||'';
+}
+function updateOption(state,key,index,raw){
+  if(!Array.isArray(state.options[key])||!Number.isInteger(index)||index<0||index>=state.options[key].length)throw Error('수정할 항목을 다시 선택해 주세요.');
+  const value=normalizeOption(key,raw),old=state.options[key][index];
+  if(state.options[key].some((v,i)=>i!==index&&v===value))throw Error('이미 등록된 항목입니다.');
+  state.options[key][index]=value;synchronizeOptionSelection(state,key,old,value);return {old,value};
+}
+function removeOption(state,key,index){
+  if(!Array.isArray(state.options[key])||!Number.isInteger(index)||index<0||index>=state.options[key].length)throw Error('삭제할 항목을 다시 선택해 주세요.');
+  const old=state.options[key][index];state.options[key].splice(index,1);
+  const next=key==='extension_video'||key==='extension_project'||key==='camera'?'':(state.options[key][0]||'');
+  synchronizeOptionSelection(state,key,old,next);return old;
+}
+function addOption(state,key,raw){
+  if(!Array.isArray(state.options[key]))throw Error('드롭다운을 다시 선택해 주세요.');
+  const value=normalizeOption(key,raw);
+  if(state.options[key].includes(value))throw Error('이미 등록된 항목입니다.');
+  if(state.options[key].length>=200)throw Error('선택 항목은 최대 200개까지 추가할 수 있습니다.');
+  state.options[key].push(value);if(!state.values[key])state.values[key]=value;return value;
+}
+function extensionOptions(state,type){
+  const key=type==='project'?'extension_project':'extension_video';
+  return (state.options[key]||defaults[key]).map(v=>normalizeOption(key,v));
+}
+  function versionChoices(history,baseName,suggested,selected,preferences){
+    if(Array.isArray(preferences))return [...new Set([...preferences,selected].map(parseVersion).filter(Boolean))].sort((a,b)=>a-b).map(formatVersion);
     const choices=new Set(Array.from({length:Math.max(10,Math.min(100,parseVersion(suggested)||1))},(_,i)=>i+1));
     for(const record of history){const info=versionInfo(record);if(info.baseName===baseName&&info.version>0)choices.add(info.version);}
     for(const value of [suggested,selected]){const number=parseVersion(value);if(number)choices.add(number);}
@@ -270,7 +315,7 @@
     w32(end,0,0x06054b50);w16(end,8,central.length);w16(end,10,central.length);w32(end,12,size);w32(end,16,offset);
     return new Blob([...entries,...central,end],{type:'application/zip'});
   }
-  root.Naming={defaults,labels,templates,metaStages,fieldsFor,clone,today,validDate,shortDate,clean,getInitial,validateSettings,isIncluded,activeFields,buildBase,formatVersion,parseVersion,versionInfo,nextVersion,versionChoices,build,folderPaths,outputFolderName,normalizeHistory,findRecorded,recordName,increment,zipDirectories};
+  root.Naming={normalizeOption,updateOption,removeOption,addOption,extensionOptions,defaults,labels,templates,metaStages,fieldsFor,clone,today,validDate,shortDate,clean,getInitial,validateSettings,isIncluded,activeFields,buildBase,formatVersion,parseVersion,versionInfo,nextVersion,versionChoices,build,folderPaths,outputFolderName,normalizeHistory,findRecorded,recordName,increment,zipDirectories};
 })(globalThis);
 
 </script>
@@ -292,7 +337,7 @@
       for(const k of Object.keys(state.options)) if(typeof saved.values?.[k]==='string'&&saved.values[k].length<=500)state.values[k]=saved.values[k];
       if(meta[saved.type])state.type=saved.type;
       if(Array.isArray(saved.cameras))state.cameras=[...new Set(saved.cameras.filter(v=>typeof v==='string'&&N.clean(v)&&v.length<150))].slice(0,50);
-      for(const type of ['color','project'])if(['','.mp4','.mov','.mxf','.prproj'].includes(saved.extensions?.[type]))state.extensions[type]=saved.extensions[type];
+      for(const type of ['color','project'])if(['',...N.extensionOptions(state,type)].includes(saved.extensions?.[type]))state.extensions[type]=saved.extensions[type];
       state.history=N.normalizeHistory(saved.history);
     }
   }catch(e){loadBroken=true;}
@@ -378,13 +423,18 @@
     const add=()=>{const value=N.clean($('#new-camera').value);if(!value){toast('추가할 기기명을 입력해 주세요.');return;}if(state.options.camera.length>=200){toast('기기는 최대 200개까지 등록할 수 있어요.');return;}if(!state.options.camera.includes(value))state.options.camera.push(value);if(!state.cameras.includes(value))state.cameras.push(value);persist();renderCameras();renderResult();toast(`${value} 기기를 추가했어요.`);};
     $('#add-camera').onclick=add;$('#new-camera').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();add();}};
   }
-  function renderExtension(){
-    const host=$('#extension-section');if(state.type==='folder'||state.type==='meta'){host.innerHTML='';return;}
-    const options=state.type==='project'?['','.prproj']:['','.mp4','.mov','.mxf'];
-    if(!options.includes(state.extensions[state.type]))state.extensions[state.type]='';
-    host.innerHTML=`<div class="extension-row"><label for="extension">확장자</label><small>필요할 때만 붙이세요</small><select id="extension">${options.map(v=>`<option value="${v}" ${state.extensions[state.type]===v?'selected':''}>${v||'붙이지 않음'}</option>`).join('')}</select></div>`;
-    $('#extension').onchange=e=>{state.extensions[state.type]=e.target.value;persist();renderResult();};
-  }
+function renderExtension(){
+  const host=$('#extension-section');if(state.type==='folder'||state.type==='meta'){host.innerHTML='';return;}
+  const key=state.type==='project'?'extension_project':'extension_video',label=state.labels[key]||'확장자';
+  const options=['',...N.extensionOptions(state,state.type)];
+  if(!options.includes(state.extensions[state.type]))state.extensions[state.type]='';
+  host.innerHTML=`<div class="extension-row"><label for="extension">${esc(label)}</label><small>필요할 때만 붙이세요</small><select id="extension">${options.map(v=>`<option value="${v}" ${state.extensions[state.type]===v?'selected':''}>${v||'붙이지 않음'}</option>`).join('')}</select><button class="field-edit" id="edit-extension-options" aria-label="${esc(label)} 선택 항목 편집" title="확장자 목록 편집">${icon('sliders')}</button></div>`;
+  $('#extension').onchange=e=>{state.extensions[state.type]=e.target.value;persist();renderResult();};
+  $('#edit-extension-options').onclick=()=>openOptionSettings(key);
+}
+function openOptionSettings(key){
+  settingsKey=key;settingsType=state.type;settingsTab='options';openSettings();
+}
 function changeMetaStage(stage){
   if(!Object.hasOwn(N.metaStages,stage))return;
   closePopovers();state.metaStage=stage;versionOverride=null;persist();render();
@@ -411,13 +461,14 @@ function renderMetaStageActions(){
   function renderVersionControl(result){
     const host=$('#result-version-section');
     if(state.type==='meta'){host.innerHTML='<p class="meta-naming-note">메타 이름에는 버전·작업자·확장자를 붙이지 않습니다.</p>';return;}
-    const choices=N.versionChoices(state.history,result.baseName,result.suggested,result.version);
-    host.innerHTML=`<div class="result-version-row"><label for="result-version">버전 ${result.manual?'<span class="version-manual">직접 수정</span>':'<span class="version-auto">자동</span>'}</label><select id="result-version" aria-label="완성된 파일명 버전" ${N.buildBase(state,state.type,date).ready?'':'disabled'}><option value="auto" ${result.manual?'':'selected'}>자동 · ${esc(result.suggested)}</option><optgroup label="버전 직접 수정">${choices.map(v=>`<option value="${v}" ${result.manual&&v===result.version?'selected':''}>${v}</option>`).join('')}</optgroup></select></div><p class="result-version-help">${result.manual?'선택한 버전으로 복사합니다. 기존 이름과 같으면 중복 안내가 표시됩니다.':'제작 기록의 마지막 버전 +1을 자동 제안합니다. 복사 후 다음 번호가 준비됩니다.'}</p>${lastCopiedName?`<div class="last-copied">최근 복사·생성 <span>${esc(lastCopiedName)}</span></div>`:''}`;
+    const choices=N.versionChoices(state.history,result.baseName,result.suggested,result.manual?result.version:null,state.options.version);
+    host.innerHTML=`<div class="result-version-row"><label for="result-version">${esc(state.labels.version||'버전')} ${result.manual?'<span class="version-manual">직접 수정</span>':'<span class="version-auto">자동</span>'}</label><span class="result-version-tools"><select id="result-version" aria-label="완성된 파일명 버전" ${N.buildBase(state,state.type,date).ready?'':'disabled'}><option value="auto" ${result.manual?'':'selected'}>자동 · ${esc(result.suggested)}</option><optgroup label="버전 직접 수정">${choices.map(v=>`<option value="${v}" ${result.manual&&v===result.version?'selected':''}>${v}</option>`).join('')}</optgroup></select><button class="version-list-edit" id="edit-version-options" aria-label="버전 선택 항목 편집" title="버전 목록 편집">${icon('sliders')}</button></span></div><p class="result-version-help">${result.manual?'선택한 버전으로 복사합니다. 기존 이름과 같으면 중복 안내가 표시됩니다.':'제작 기록의 마지막 버전 +1을 자동 제안합니다. 복사 후 다음 번호가 준비됩니다.'}</p>${lastCopiedName?`<div class="last-copied">최근 복사·생성 <span>${esc(lastCopiedName)}</span></div>`:''}`;
+    $('#edit-version-options').onclick=()=>openOptionSettings('version');
     $('#result-version').onchange=e=>{versionOverride=e.target.value==='auto'?null:{key:result.key,value:e.target.value};renderResult();};
   }
 function renderMetaSummary(panel){
   const results=Object.entries(N.metaStages).map(([key,stage])=>({key,stage,result:N.build({...state,metaStage:key},'meta',date)}));
-  panel.innerHTML=`<div class="structure-head"><h3>${icon('layers')}3단계 이름 미리보기</h3></div><div class="meta-result-list">${results.map(({key,stage,result:entry})=>`<div class="meta-result-item ${key===state.metaStage?'active':''}"><div class="meta-result-item-head"><strong>${stage.title}</strong><button class="icon-button" data-copy-meta="${key}" aria-label="${stage.title} 복사" ${entry.ready?'':'disabled'}>${icon('copy')}</button></div><p>${esc(entry.name||'포함할 항목을 선택해 주세요.')}</p></div>`).join('')}</div><p class="meta-rule-note">오픈/타겟과 판매/트래픽은 붙여 씁니다. 비밀링크는 프로모션명 선택값입니다.</p>`;
+  panel.innerHTML=`<div class="structure-head"><h3>${icon('layers')}3단계 이름 미리보기</h3></div><div class="meta-result-list">${results.map(({key,stage,result:entry})=>`<div class="meta-result-item ${key===state.metaStage?'active':''}"><div class="meta-result-item-head"><strong>${stage.title}</strong><button class="icon-button" data-copy-meta="${key}" aria-label="${stage.title} 복사" ${entry.ready?'':'disabled'}>${icon('copy')}</button></div><p>${esc(entry.name||'포함할 항목을 선택해 주세요.')}</p></div>`).join('')}</div><p class="meta-rule-note">오픈/타겟과 판매/트래픽은 붙여 씁니다. 비밀링크는 프로모션명 예시입니다.</p>`;
   panel.querySelectorAll('[data-copy-meta]').forEach(button=>button.onclick=()=>{const entry=results.find(r=>r.key===button.dataset.copyMeta);requestCopy(entry.result.name,'meta',{baseName:entry.result.baseName,version:0,metaStage:entry.key});});
 }
   function renderResult(){
@@ -487,14 +538,14 @@ function render(){
   function showModal(title,description,body){closePopovers();const modal=$('#modal');$('#modal-content').innerHTML=`<div class="modal-head"><div><h2>${title}</h2><p>${description}</p></div><button class="icon-button" id="close-modal" aria-label="닫기">${icon('close')}</button></div><div class="modal-body">${body}</div>`;$('#close-modal').onclick=()=>modal.close();if(!modal.open)modal.showModal();}
   function settingsFooter(){return `<div class="settings-foot"><p>변경 사항은 이 브라우저에 자동 저장돼요. 다른 기기에서는 설정 파일을 내보낸 뒤 가져오세요.</p><button class="outline-button" id="export-settings">설정 내보내기</button><button class="outline-button" id="import-settings">설정 가져오기</button><input id="import-file" type="file" accept="application/json,.json" hidden><button class="done-button" id="settings-done">편집 완료</button></div>`;}
   function openSettings(){
-    const keys=Object.keys(state.options).filter(k=>!['version','appeal','b','h','c'].includes(k));if(!keys.includes(settingsKey))settingsKey='brand';
+    const keys=Object.keys(state.options).filter(k=>!['appeal','b','h','c'].includes(k));if(!keys.includes(settingsKey))settingsKey='brand';
     const tabs=`<div class="modal-tabs"><button id="options-tab" class="${settingsTab==='options'?'selected':''}">선택 항목 관리</button><button id="template-tab" class="${settingsTab==='template'?'selected':''}">이름 구성 편집</button></div>`;
     let content='';
     if(settingsTab==='options'){
-      content=`<div class="settings-controls"><label>편집할 드롭다운<select id="settings-key">${keys.map(k=>`<option value="${k}" ${k===settingsKey?'selected':''}>${esc(state.labels[k])}</option>`).join('')}</select></label><label>화면에 표시할 항목명<input id="settings-label" value="${esc(state.labels[settingsKey])}" maxlength="40"></label></div><p class="settings-note">항목을 직접 수정하거나 삭제하세요. 새 항목은 아래에서 추가할 수 있어요.</p><div class="list-editor">${state.options[settingsKey].map((v,i)=>`<div class="edit-row"><span>${String(i+1).padStart(2,'0')}</span><input data-edit-option="${i}" aria-label="${i+1}번째 선택 항목" value="${esc(v)}" maxlength="150"><button data-delete-option="${i}" aria-label="${esc(v)} 삭제">×</button></div>`).join('')||'<p class="settings-note">등록된 항목이 없어요. 아래에서 추가하세요.</p>'}</div><div class="add-row"><input id="new-option" placeholder="새 선택 항목 입력" aria-label="새 선택 항목" maxlength="150"><button class="green-button" id="add-option">+ 항목 추가</button></div>`;
+      content=`<div class="settings-controls"><label>편집할 드롭다운<select id="settings-key">${keys.map(k=>`<option value="${k}" ${k===settingsKey?'selected':''}>${esc(state.labels[k])}</option>`).join('')}</select></label><label>화면에 표시할 항목명<input id="settings-label" value="${esc(state.labels[settingsKey])}" maxlength="40"></label></div><p class="settings-note">기본 항목과 직접 추가한 항목 모두 수정·추가·삭제할 수 있습니다. 내용을 바꾼 뒤 저장을 누르세요.</p><div class="list-editor">${state.options[settingsKey].map((v,i)=>`<div class="edit-row"><span>${String(i+1).padStart(2,'0')}</span><input data-edit-option="${i}" aria-label="${i+1}번째 선택 항목" value="${esc(v)}" maxlength="150"><button class="option-save" data-save-option="${i}" aria-label="${i+1}번째 선택 항목 저장">저장</button><button data-delete-option="${i}" aria-label="${esc(v)} 삭제">×</button></div>`).join('')||'<p class="settings-note">등록된 항목이 없어요. 아래에서 추가하세요.</p>'}</div><div class="add-row"><input id="new-option" placeholder="새 선택 항목 입력" aria-label="새 선택 항목" maxlength="150"><button class="green-button" id="add-option">+ 항목 추가</button></div>`;
     }else{
       const fields=state.templates[settingsType],fixed=false;
-      content=`<div class="settings-controls"><label>편집할 유형<select id="settings-type">${Object.entries(meta).map(([k,m])=>`<option value="${k}" ${k===settingsType?'selected':''}>${m.title}</option>`).join('')}</select></label><label>기본 규칙<button class="outline-button" id="restore-template">이 유형의 기본 구성 복원</button></label></div><p class="settings-note">${fixed?'폴더명은 날짜_브랜드명_촬영원본 형식으로 고정돼요. 촬영 기기는 선택 항목 관리에서 편집하세요.':'순서를 바꾸거나 드롭다운을 추가·제거하세요. 잠시 제외할 때는 메인 화면의 포함 체크를 해제하세요. 폴더명 끝에는 촬영원본이 붙습니다.'}</p><div class="template-list">${fields.map((k,i)=>`<div class="template-row"><span class="row-number">${String(i+1).padStart(2,'0')}</span><strong>${esc(state.labels[k]||N.labels[k])}</strong>${fixed?'':`<div class="row-actions"><button data-move="${i}" data-direction="-1" aria-label="${esc(state.labels[k])} 앞으로 이동" ${i===0?'disabled':''}>↑</button><button data-move="${i}" data-direction="1" aria-label="${esc(state.labels[k])} 뒤로 이동" ${i===fields.length-1?'disabled':''}>↓</button><button data-remove-field="${i}" aria-label="${esc(state.labels[k])} 구성에서 제거" >×</button></div>`}</div>`).join('')}</div>${fixed?'':`<div class="template-add"><label class="settings-label" for="existing-field">기존 항목 추가</label><div class="add-row"><select id="existing-field" class="outline-button">${['date',...keys].filter(k=>k!=='camera'&&!fields.includes(k)&&(settingsType!=='meta'||!['brand','title','worker'].includes(k))).map(k=>`<option value="${k}">${esc(state.labels[k]||N.labels[k])}</option>`).join('')}</select><button class="green-button" id="add-existing">+ 구성에 추가</button></div></div><div class="template-add"><label class="settings-label" for="custom-label">새 드롭다운 만들기</label><div class="add-row"><input id="custom-label" placeholder="항목명 (예: 화면비)" maxlength="40"><button class="green-button" id="add-custom">+ 드롭다운 추가</button></div><label class="sr-only" for="custom-options">새 드롭다운의 선택 항목</label><textarea id="custom-options" placeholder="선택 항목을 한 줄에 하나씩 입력하세요.&#10;9x16&#10;16x9" maxlength="10000"></textarea><p>새 항목은 선택한 유형의 파일명 끝에 추가돼요. 선택 목록 없이 직접 입력만 사용해도 돼요.</p></div>`}`;
+      content=`<div class="settings-controls"><label>편집할 유형<select id="settings-type">${Object.entries(meta).map(([k,m])=>`<option value="${k}" ${k===settingsType?'selected':''}>${m.title}</option>`).join('')}</select></label><label>기본 규칙<button class="outline-button" id="restore-template">이 유형의 기본 구성 복원</button></label></div><p class="settings-note">${fixed?'폴더명은 날짜_브랜드명_촬영원본 형식으로 고정돼요. 촬영 기기는 선택 항목 관리에서 편집하세요.':'순서를 바꾸거나 드롭다운을 추가·제거하세요. 잠시 제외할 때는 메인 화면의 포함 체크를 해제하세요. 폴더명 끝에는 촬영원본이 붙습니다.'}</p><div class="template-list">${fields.map((k,i)=>`<div class="template-row"><span class="row-number">${String(i+1).padStart(2,'0')}</span><strong>${esc(state.labels[k]||N.labels[k])}</strong>${fixed?'':`<div class="row-actions"><button data-move="${i}" data-direction="-1" aria-label="${esc(state.labels[k])} 앞으로 이동" ${i===0?'disabled':''}>↑</button><button data-move="${i}" data-direction="1" aria-label="${esc(state.labels[k])} 뒤로 이동" ${i===fields.length-1?'disabled':''}>↓</button><button data-remove-field="${i}" aria-label="${esc(state.labels[k])} 구성에서 제거" >×</button></div>`}</div>`).join('')}</div>${fixed?'':`<div class="template-add"><label class="settings-label" for="existing-field">기존 항목 추가</label><div class="add-row"><select id="existing-field" class="outline-button">${['date',...keys].filter(k=>!['camera','version','extension_video','extension_project'].includes(k)&&!fields.includes(k)&&(settingsType!=='meta'||!['brand','title','worker'].includes(k))).map(k=>`<option value="${k}">${esc(state.labels[k]||N.labels[k])}</option>`).join('')}</select><button class="green-button" id="add-existing">+ 구성에 추가</button></div></div><div class="template-add"><label class="settings-label" for="custom-label">새 드롭다운 만들기</label><div class="add-row"><input id="custom-label" placeholder="항목명 (예: 화면비)" maxlength="40"><button class="green-button" id="add-custom">+ 드롭다운 추가</button></div><label class="sr-only" for="custom-options">새 드롭다운의 선택 항목</label><textarea id="custom-options" placeholder="선택 항목을 한 줄에 하나씩 입력하세요.&#10;9x16&#10;16x9" maxlength="10000"></textarea><p>새 항목은 선택한 유형의 파일명 끝에 추가돼요. 선택 목록 없이 직접 입력만 사용해도 돼요.</p></div>`}`;
     }
     showModal('드롭다운 편집','우리 팀이 자주 쓰는 항목과 이름 구성을 관리하세요.',tabs+content+settingsFooter());
     $('#options-tab').onclick=()=>{settingsTab='options';openSettings();};$('#template-tab').onclick=()=>{settingsTab='template';openSettings();};
@@ -511,9 +562,35 @@ function render(){
   function bindOptionEditor(){
     $('#settings-key').onchange=e=>{settingsKey=e.target.value;openSettings();};
     $('#settings-label').onchange=e=>{const val=e.target.value.trim();if(!val){toast('항목 이름은 비워둘 수 없어요.');e.target.value=state.labels[settingsKey];return;}state.labels[settingsKey]=val;settingsChanged();openSettings();};
-    $$('[data-edit-option]').forEach(input=>input.onchange=()=>{const i=Number(input.dataset.editOption),old=state.options[settingsKey][i],val=input.value.trim();if(!val){toast('빈 항목은 삭제 버튼으로 제거해 주세요.');input.value=old;return;}if(state.options[settingsKey].some((v,j)=>i!==j&&v===val)){toast('이미 등록된 항목이에요.');input.value=old;return;}state.options[settingsKey][i]=val;if(state.values[settingsKey]===old)state.values[settingsKey]=val;if(settingsKey==='camera')state.cameras=state.cameras.map(v=>v===old?val:v);settingsChanged();});
-    $$('[data-delete-option]').forEach(button=>button.onclick=()=>{const i=Number(button.dataset.deleteOption),old=state.options[settingsKey][i];state.options[settingsKey].splice(i,1);if(settingsKey==='camera')state.cameras=state.cameras.filter(v=>v!==old);settingsChanged();openSettings();toast('선택 항목을 삭제했어요.');});
-    const add=()=>{const value=$('#new-option').value.trim();if(!value){toast('추가할 항목을 입력해 주세요.');return;}if(state.options[settingsKey].includes(value)){toast('이미 등록된 항목이에요.');return;}if(state.options[settingsKey].length>=200){toast('선택 항목은 최대 200개까지 추가할 수 있어요.');return;}state.options[settingsKey].push(value);settingsChanged();openSettings();$('#new-option').focus();toast('선택 항목을 추가했어요.');};
+
+    if(settingsKey==='version'){
+      const note=document.createElement('p');note.className='settings-note';note.textContent='버전 목록은 v01, v02처럼 숫자 형식으로 편집합니다. 자동 버전은 제작 기록을 기준으로 별도 계산되며 이 목록의 삭제와 관계없이 유지됩니다.';$('.list-editor').before(note);
+    }
+    if(settingsKey.startsWith('extension_')){
+      const note=document.createElement('p');note.className='settings-note';note.textContent='예: .mp4, .mov, .prproj. 선택 항목은 자유롭게 추가·변경·삭제할 수 있으며 붙이지 않음은 항상 사용할 수 있습니다.';$('.list-editor').before(note);
+    }
+    const saveInput=(input,announce=false)=>{
+      const i=Number(input.dataset.editOption),old=state.options[settingsKey][i];
+      try{
+        const {value}=N.updateOption(state,settingsKey,i,input.value);input.value=value;
+        if(settingsKey==='version'&&versionOverride?.value===old)versionOverride.value=value;
+        settingsChanged();if(announce)toast('선택 항목을 저장했습니다.');
+      }catch(e){input.value=old;toast(e.message);}
+    };
+    $$('[data-edit-option]').forEach(input=>{input.onchange=()=>saveInput(input);input.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();saveInput(input,true);}};});
+    $$('[data-save-option]').forEach(button=>button.onclick=()=>saveInput($('[data-edit-option="'+button.dataset.saveOption+'"]'),true));
+    $$('[data-delete-option]').forEach(button=>button.onclick=()=>{
+      const i=Number(button.dataset.deleteOption);
+      try{
+        const old=N.removeOption(state,settingsKey,i);
+        if(settingsKey==='version'&&versionOverride?.value===old)versionOverride=null;
+        settingsChanged();openSettings();toast('선택 항목을 삭제했습니다.');
+      }catch(e){toast(e.message);}
+    });
+    const add=()=>{
+      try{N.addOption(state,settingsKey,$('#new-option').value);settingsChanged();openSettings();$('#new-option').focus();toast('선택 항목을 추가했습니다.');}
+      catch(e){toast(e.message);}
+    };
     $('#add-option').onclick=add;$('#new-option').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();add();}};
   }
   function bindTemplateEditor(){
@@ -525,9 +602,9 @@ function render(){
     if($('#add-custom'))$('#add-custom').onclick=()=>{const label=$('#custom-label').value.trim(),values=[...new Set($('#custom-options').value.split('\n').map(v=>v.trim()).filter(Boolean))];if(!label){toast('새 드롭다운의 항목명을 입력해 주세요.');return;}if(Object.keys(state.options).length>=75||state.templates[settingsType].length>=20){toast('드롭다운 개수 제한에 도달했어요.');return;}if(values.length>200||values.some(v=>v.length>150)){toast('선택 항목은 200개 이하, 각 150자 이하로 입력해 주세요.');return;}const key=`custom_${Date.now()}_${Math.floor(Math.random()*10000)}`;state.options[key]=values;state.labels[key]=label;state.values[key]=values[0]||'';state.templates[settingsType].push(key);state.included[settingsType][key]=true;settingsChanged();openSettings();toast('새 드롭다운을 추가했어요.');};
   }
   function bindSettingsFiles(){
-    $('#export-settings').onclick=()=>{const data={format:'baroyam-naming-settings',version:4,schemaVersion:4,metaStage:state.metaStage,options:state.options,labels:state.labels,templates:state.templates,included:state.included};download(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),`바로얌_파일명설정_${N.shortDate(N.today())}.json`);toast('드롭다운 설정을 내보냈어요.');};
+    $('#export-settings').onclick=()=>{const data={format:'baroyam-naming-settings',version:5,schemaVersion:5,metaStage:state.metaStage,options:state.options,labels:state.labels,templates:state.templates,included:state.included};download(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),`바로얌_파일명설정_${N.shortDate(N.today())}.json`);toast('드롭다운 설정을 내보냈어요.');};
     $('#import-settings').onclick=()=>$('#import-file').click();
-    $('#import-file').onchange=async e=>{const file=e.target.files[0];if(!file)return;try{if(file.size>200000)throw Error('설정 파일은 200KB 이하만 가져올 수 있어요.');const obj=JSON.parse(await file.text());if(obj.format!=='baroyam-naming-settings'||![1,2,3,4].includes(obj.version))throw Error('바로얌 파일명 설정 파일을 선택해 주세요.');const incoming=N.validateSettings(obj);if(!window.confirm('현재 드롭다운 목록과 이름 구성을 가져온 설정으로 바꿀까요? 최근 기록은 유지됩니다.'))return;const history=state.history,type=state.type;state=incoming;state.history=history;state.type=type;persist();render();openSettings();toast('설정 파일을 가져왔어요.');}catch(err){toast(err instanceof SyntaxError?'설정 파일의 JSON 형식이 올바르지 않아요.':err.message);}};
+    $('#import-file').onchange=async e=>{const file=e.target.files[0];if(!file)return;try{if(file.size>200000)throw Error('설정 파일은 200KB 이하만 가져올 수 있어요.');const obj=JSON.parse(await file.text());if(obj.format!=='baroyam-naming-settings'||![1,2,3,4,5].includes(obj.version))throw Error('바로얌 파일명 설정 파일을 선택해 주세요.');const incoming=N.validateSettings(obj);if(!window.confirm('현재 드롭다운 목록과 이름 구성을 가져온 설정으로 바꿀까요? 최근 기록은 유지됩니다.'))return;const history=state.history,type=state.type;state=incoming;state.history=history;state.type=type;persist();render();openSettings();toast('설정 파일을 가져왔어요.');}catch(err){toast(err instanceof SyntaxError?'설정 파일의 JSON 형식이 올바르지 않아요.':err.message);}};
   }
   function openHistory(){
     refreshHistory();historyQuery='';historyPage=0;

@@ -22,6 +22,11 @@
 /* Automatic versions, with correction in the finished-name preview. */
 .result-version-row{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid #ffffff18;padding-top:13px;margin-top:2px}.result-version-row label{display:flex;align-items:center;gap:7px;font-size:11px;color:#d6e6cb;font-weight:550}.version-auto,.version-manual{padding:3px 6px;border-radius:4px;font-size:8px;font-weight:500;background:#c2ed6c1b;color:#c2ed6c}.version-manual{background:#ffe6a120;color:#ffe0a0}.result-version-row select{max-width:190px;min-width:128px;background:#244e40;color:#edf6e6;border:1px solid #638268;border-radius:6px;padding:8px 10px;font-size:11px;cursor:pointer}.result-version-row select option,.result-version-row select optgroup{background:#fff;color:#24392c}.result-version-help{font-size:9px;color:#adc2a1;line-height:1.8;margin:9px 0 14px}.last-copied{font-size:8px;color:#95ad8c;line-height:1.9;margin:0 0 13px}.last-copied span{display:block;overflow-wrap:anywhere;color:#c9dabc;font-size:9px}.filename .separator:last-of-type{color:#c2ed6c}.preview-meta{gap:12px}
 @media(max-width:720px){.result-version-row select{max-width:180px}.result-version-help{font-size:9px}.last-copied span{font-size:10px}}
+
+/* Meta campaign, set and creative naming workflow. */
+#meta-stage-nav[hidden]{display:none}.meta-workflow{margin:0 0 24px;padding:22px;background:#fff;border:1px solid #dce5d5;border-radius:14px}.meta-stage-heading h2{font-size:18px;letter-spacing:-.5px;margin:0 0 8px}.meta-stage-heading p{font-size:14px;line-height:1.8;color:#627659;margin:0 0 18px}.meta-stage-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.meta-stage-tabs button{display:flex;align-items:center;gap:10px;background:#f7f9f3;border:1px solid #dfe7d7;border-radius:9px;text-align:left;padding:15px 13px;font-size:14px;min-height:60px}.meta-stage-tabs button.selected{border-color:#3c6c3d;background:#edf5e4;color:#315832}.meta-stage-tabs button>span{display:grid;place-items:center;width:27px;height:27px;background:#e6ecdf;border-radius:50%;color:#697f57;font-size:13px;flex:none}.meta-stage-tabs button.selected>span{background:#315e43;color:white}.meta-stage-tabs strong{font-weight:600;line-height:1.6}.meta-stage-actions{display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid #e5ebdc;margin-top:22px;padding-top:19px}.meta-stage-actions span{font-size:13px;color:#6f8060}.meta-stage-actions button{font-size:14px;padding:11px 14px}.meta-result-list{margin-top:15px;display:grid;gap:12px}.meta-result-item{padding:14px;border:1px solid #e2e9da;border-radius:9px;background:#fbfcf9}.meta-result-item.active{border-color:#98b381;background:#f1f7ea}.meta-result-item-head{display:flex;align-items:center;justify-content:space-between;gap:10px}.meta-result-item-head strong{font-size:14px;font-weight:600;color:#375332}.meta-result-item p{font-size:14px;line-height:1.9;overflow-wrap:anywhere;margin:10px 0 0;color:#44573b}.meta-result-item .icon-button{width:32px;height:32px}.meta-rule-note{font-size:13px;line-height:1.9;color:#657a55;margin:17px 0 0}.meta-naming-note{font-size:13px;line-height:1.9;color:#c2d5b5;margin:0 0 16px}.app-shell:has(#meta-stage-nav:not([hidden])) .field-label{font-size:14px}.app-shell:has(#meta-stage-nav:not([hidden])) .combo input,.app-shell:has(#meta-stage-nav:not([hidden])) .date-button{font-size:15px}.app-shell:has(#meta-stage-nav:not([hidden])) .field-hint{font-size:12px}.app-shell:has(#meta-stage-nav:not([hidden])) .include-toggle{font-size:12px}.app-shell:has(#meta-stage-nav:not([hidden])) .field-label{align-items:flex-start;min-height:27px}.app-shell:has(#meta-stage-nav:not([hidden])) .form-intro{font-size:14px;line-height:1.8}.app-shell:has(#meta-stage-nav:not([hidden])) .form-tip p{font-size:12px}.app-shell:has(#meta-stage-nav:not([hidden])) .copy-button{font-size:14px}
+@media(max-width:720px){.meta-workflow{padding:17px}.meta-stage-tabs{gap:7px}.meta-stage-tabs button{display:grid;justify-items:start;gap:7px;font-size:13px;padding:12px 9px}.meta-stage-tabs button>span{width:23px;height:23px}.meta-stage-heading p{font-size:13px}.app-shell:has(#meta-stage-nav:not([hidden])) .fields-grid{grid-template-columns:1fr}.meta-result-item p{font-size:14px}}
+
 </style>
 </head>
 <body>
@@ -42,6 +47,7 @@
     <main>
       <section class="page-heading"><div><div class="eyebrow"><span></span> BAROYAM NAMING STUDIO</div><h1>바로얌 영상팀 파일명 제작<span class="heading-dot">.</span></h1><p>선택 몇 번으로 완성하는, 우리 팀의 파일명.</p></div><button class="outline-button" id="top-settings"><span data-icon="sliders"></span>드롭다운 편집</button></section>
       <section aria-label="이름 유형 선택" class="type-grid" id="type-tabs"></section>
+      <section class="meta-workflow" id="meta-stage-nav" aria-label="메타 이름 제작" hidden></section>
 
       <div class="work-grid">
         <section class="panel form-panel" aria-labelledby="form-heading">
@@ -50,6 +56,7 @@
           <div class="fields-grid" id="fields"></div>
           <div id="camera-section"></div>
           <div id="extension-section"></div>
+          <div id="meta-stage-actions"></div>
           <div class="form-tip"><span data-icon="lightbulb"></span><p><strong>포함</strong>을 체크한 항목만 파일명에 사용됩니다.<br>자주 쓰는 항목은 드롭다운 편집에서 추가할 수 있어요.</p></div>
         </section>
 
@@ -86,10 +93,15 @@
     h: ['H01', 'H02', 'H03', 'H04', 'H05'],
     c: ['C01', 'C02', 'C03', 'C04', 'C05'],
     version: Array.from({length:10},(_,i)=>`v${String(i+1).padStart(2,'0')}`),
-    worker: ['김재민'], camera: ['a7C2']
+    worker: ['김재민'], camera: ['a7C2'],
+    meta_product: ['홀떡피자','쫀득란빵','잡채랑','밥카츠','오꾸밥','이응떡볶이','아미아미','짜장카레밥','방구석포차'],
+    meta_phase: ['테스트','위너'],meta_audience:['오픈','타겟'],meta_objective:['판매','트래픽'],
+    meta_promotion:['비밀링크'],meta_media:['이미지','영상'],meta_creative:['제품소개','조리과정','시즐','후킹']
   };
   const labels = {date:'날짜',brand:'브랜드명',category:'촬영 유형',middle:'중간설명',final:'최종설명',title:'제목',appeal:'주소구',b:'B 코드',h:'H 코드',c:'C 코드',version:'버전',worker:'작업자',camera:'촬영 기기'};
-  const templates = {folder:['date','brand'],color:['brand','category','middle','final'],project:['date','brand','title','worker'],meta:['date','brand','title','appeal','b','h','c','worker']};
+  Object.assign(labels,{meta_product:'제품명',meta_phase:'테스트 / 위너',meta_audience:'오픈 / 타겟',meta_objective:'판매 / 트래픽',meta_promotion:'프로모션명',meta_media:'소재 유형',meta_creative:'소재명',meta_targeting:'타겟·목적'});
+  const metaStages={campaign:{title:'캠페인 이름',short:'캠페인',badge:'CAMPAIGN'},set:{title:'세트 이름',short:'세트',badge:'AD SET'},creative:{title:'소재 이름',short:'소재',badge:'CREATIVE'}};
+  const templates = {folder:['date','brand'],color:['brand','category','middle','final'],project:['date','brand','title','worker'],meta:['date','meta_product','meta_phase','meta_audience','meta_objective','meta_promotion','meta_media','meta_creative']};
   const clone = obj => JSON.parse(JSON.stringify(obj));
   function today() {
     const parts = new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
@@ -106,38 +118,64 @@
     return String(value??'').normalize('NFC').replace(/[\\/:*?"<>|\x00-\x1f\x7f]/g,'-').replace(/_/g,'-').replace(/\s+/g,' ').trim().replace(/^[. ]+|[. ]+$/g,'');
   }
   function getInitial() {
-    return {schemaVersion:3,options:clone(defaults),labels:clone(labels),templates:clone(templates),included:{folder:{},color:{},project:{},meta:{}},values:Object.fromEntries(Object.entries(defaults).map(([k,v])=>[k,v[0]])),cameras:['a7C2'],extensions:{folder:'',color:'',project:'',meta:''},type:'folder',history:[]};
+    return {schemaVersion:4,metaStage:'campaign',options:clone(defaults),labels:clone(labels),templates:clone(templates),included:{folder:{},color:{},project:{},meta:{}},values:Object.fromEntries(Object.entries(defaults).map(([k,v])=>[k,v[0]])),cameras:['a7C2'],extensions:{folder:'',color:'',project:'',meta:''},type:'folder',history:[]};
   }
-  function validateSettings(data) {
-    if (!data || typeof data!=='object' || !data.options || !data.labels || !data.templates) throw Error('설정 파일의 형식이 올바르지 않아요.');
-    const base=getInitial(), keys=Object.keys(data.options);
-    if (keys.length>60) throw Error('선택 항목은 최대 60개까지 만들 수 있어요.');
-    for (const k of keys) {
-      if (!/^[a-z][a-z0-9_]{0,60}$/.test(k) || ['constructor','prototype','__proto__'].includes(k) || !Array.isArray(data.options[k]) || data.options[k].length>200 || data.options[k].some(v=>typeof v!=='string'||v.length>150)) throw Error('선택 목록을 확인해 주세요.');
-      if (typeof data.labels[k]!=='string'||!data.labels[k].trim()||data.labels[k].length>40) throw Error('항목 이름을 확인해 주세요.');
+  function validateSettings(input) {
+    if(!input||typeof input!=='object'||!input.options||!input.labels||!input.templates)throw Error('설정 파일의 형식이 올바르지 않아요.');
+    const data=clone(input),legacy=(data.schemaVersion||1)<4;
+    if(legacy){
+      for(const key of Object.keys(defaults).filter(k=>k.startsWith('meta_'))){data.options[key]=clone(defaults[key]);data.labels[key]=labels[key];}
+      data.options.meta_product=Array.isArray(data.options.brand)?clone(data.options.brand):clone(defaults.meta_product);
+      data.templates.meta=clone(templates.meta);
+      data.included={...(data.included||{}),meta:{}};
     }
-    for(const k of Object.keys(defaults)) if(!keys.includes(k)) throw Error('기본 선택 목록이 누락되어 있어요.');
-    for(const mode of Object.keys(templates)) {
+    const base=getInitial(),keys=Object.keys(data.options);
+    if(keys.length>75)throw Error('선택 항목은 최대 75개까지 만들 수 있어요.');
+    for(const k of keys){
+      if(!/^[a-z][a-z0-9_]{0,60}$/.test(k)||['constructor','prototype','__proto__'].includes(k)||!Array.isArray(data.options[k])||data.options[k].length>200||data.options[k].some(v=>typeof v!=='string'||v.length>150))throw Error('선택 목록을 확인해 주세요.');
+      if(typeof data.labels[k]!=='string'||!data.labels[k].trim()||data.labels[k].length>40)throw Error('항목 이름을 확인해 주세요.');
+    }
+    for(const k of Object.keys(defaults))if(!keys.includes(k))throw Error('기본 선택 목록이 누락되어 있어요.');
+    for(const mode of Object.keys(templates)){
       const arr=data.templates[mode];
-      if(!Array.isArray(arr)||arr.length>20||new Set(arr).size!==arr.length||arr.some(k=>k!=='date'&&!keys.includes(k))) throw Error('이름 구성 규칙을 확인해 주세요.');
-      for(const k of arr) base.included[mode][k]=data.included?.[mode]?.[k]!==false;
+      if(!Array.isArray(arr)||arr.length>20||new Set(arr).size!==arr.length||arr.some(k=>k!=='date'&&!keys.includes(k)))throw Error('이름 구성 규칙을 확인해 주세요.');
+      for(const k of arr)base.included[mode][k]=data.included?.[mode]?.[k]!==false;
     }
     for(const k of keys){base.options[k]=[...new Set(data.options[k].map(v=>v.trim()).filter(Boolean))];base.labels[k]=data.labels[k].trim();base.values[k]=base.options[k][0]||'';}
-    if((data.schemaVersion||1)<2) for(const version of defaults.version.slice(5)) if(!base.options.version.includes(version))base.options.version.push(version);
+    if((data.schemaVersion||1)<2)for(const version of defaults.version.slice(5))if(!base.options.version.includes(version))base.options.version.push(version);
     base.templates=Object.fromEntries(Object.entries(data.templates).filter(([mode])=>Object.hasOwn(templates,mode)).map(([mode,fields])=>[mode,fields.filter(k=>k!=='version')]));
+    base.metaStage=Object.hasOwn(metaStages,data.metaStage)?data.metaStage:'campaign';
+    if(legacy&&typeof data.values?.brand==='string')base.values.meta_product=data.values.brand;
+    base.extensions.meta='';
     return base;
   }
   const isIncluded=(state,type,key)=>state.included?.[type]?.[key]!==false;
-  const activeFields=(state,type)=>state.templates[type].filter(k=>k!=='version'&&isIncluded(state,type,k));
+  function fieldsFor(state,type){
+    const fields=state.templates[type].filter(k=>k!=='version');
+    if(type!=='meta')return fields;
+    const stage=state.metaStage||'campaign';
+    return fields.filter(k=>!['brand','title','appeal','b','h','c','worker'].includes(k)&&
+      (stage==='creative'||k!=='meta_creative')&&(stage!=='campaign'||k!=='meta_media'));
+  }
+  const activeFields=(state,type)=>fieldsFor(state,type).filter(k=>isIncluded(state,type,k));
   function buildBase(state, type, date) {
     const fields=activeFields(state,type), missing=[];
-    const parts=fields.map(k=>{
+    let parts=fields.map(k=>{
       const value=k==='date'?shortDate(date):clean(state.values[k]);
       if(!value) missing.push(state.labels[k]||labels[k]||k);
       return {key:k,value,display:value||`[${state.labels[k]||labels[k]||k}]`};
     });
+    if(type==='meta'){
+      const targets=parts.filter(p=>p.key==='meta_audience'||p.key==='meta_objective');
+      if(targets.length){
+        const values=['meta_audience','meta_objective'].map(k=>targets.find(p=>p.key===k)).filter(Boolean);
+        const combined={key:'meta_targeting',value:values.every(p=>p.value)?values.map(p=>p.value).join(''):'',display:values.map(p=>p.display).join('')};
+        let inserted=false;
+        parts=parts.flatMap(p=>{if(!['meta_audience','meta_objective'].includes(p.key))return [p];if(inserted)return [];inserted=true;return [combined];});
+      }
+    }
     if(type==='folder') parts.push({key:'suffix',value:'촬영원본',display:'촬영원본'});
-    const ext=type==='folder'||!parts.length?'':(state.extensions[type]||'');
+    const ext=type==='folder'||type==='meta'||!parts.length?'':(state.extensions[type]||'');
     const name=parts.map(p=>p.display).join('_')+ext;
     const byteLength=new TextEncoder().encode(name).length;
     const errors=[];
@@ -175,7 +213,9 @@
     return [...choices].sort((a,b)=>a-b).map(formatVersion);
   }
   function build(state,type,date,version='v01'){
-    const base=buildBase(state,type,date),number=parseVersion(version);
+    const base=buildBase(state,type,date);
+    if(type==='meta')return {...base,baseName:base.name,version:'',versionNumber:0};
+    const number=parseVersion(version);
     const token=formatVersion(number||1),parts=base.parts.length?[...base.parts,{key:'version',value:token,display:token}]:[];
     const name=parts.length?parts.map(p=>p.display).join('_')+base.ext:'';
     const byteLength=new TextEncoder().encode(name).length,errors=[...base.errors];
@@ -200,7 +240,7 @@
     for(const h of input) {
       if(!h||typeof h.name!=='string'||!h.name||h.name.length>=2000||!Object.hasOwn(templates,h.type)||!Number.isFinite(h.time))continue;
       const name=h.name.normalize('NFC');
-      const item={name,type:h.type,time:h.time,lastCopied:Number.isFinite(h.lastCopied)?h.lastCopied:h.time,copies:Number.isSafeInteger(h.copies)&&h.copies>0?h.copies:1,...versionInfo(h)};
+      const item={name,type:h.type,metaStage:Object.hasOwn(metaStages,h.metaStage)?h.metaStage:'',time:h.time,lastCopied:Number.isFinite(h.lastCopied)?h.lastCopied:h.time,copies:Number.isSafeInteger(h.copies)&&h.copies>0?h.copies:1,...versionInfo(h)};
       const prior=records.get(name);
       if(!prior)records.set(name,item);
       else{item.time=Math.min(prior.time,item.time);item.copies=Math.max(prior.copies,item.copies);if(prior.lastCopied>item.lastCopied){item.type=prior.type;item.lastCopied=prior.lastCopied;item.baseName=prior.baseName;item.version=prior.version;}records.set(name,item);}
@@ -210,7 +250,7 @@
   const findRecorded=(history,name)=>history.find(h=>h.name.normalize('NFC')===name.normalize('NFC'));
   function recordName(history,name,type,time=Date.now(),details={}) {
     const items=normalizeHistory(history),prior=findRecorded(items,name);
-    return [{name:name.normalize('NFC'),type,time:prior?.time??time,lastCopied:time,copies:(prior?.copies||0)+1,...versionInfo({name,...details})},...items.filter(h=>h!==prior)];
+    return [{name:name.normalize('NFC'),type,metaStage:Object.hasOwn(metaStages,details.metaStage)?details.metaStage:(prior?.metaStage||''),time:prior?.time??time,lastCopied:time,copies:(prior?.copies||0)+1,...versionInfo({name,...details})},...items.filter(h=>h!==prior)];
   }
   function increment(value) {
     return /\d+$/.test(value)?value.replace(/\d+$/,s=>String(Number(s)+1).padStart(s.length,'0')):null;
@@ -230,7 +270,7 @@
     w32(end,0,0x06054b50);w16(end,8,central.length);w16(end,10,central.length);w32(end,12,size);w32(end,16,offset);
     return new Blob([...entries,...central,end],{type:'application/zip'});
   }
-  root.Naming={defaults,labels,templates,clone,today,validDate,shortDate,clean,getInitial,validateSettings,isIncluded,activeFields,buildBase,formatVersion,parseVersion,versionInfo,nextVersion,versionChoices,build,folderPaths,outputFolderName,normalizeHistory,findRecorded,recordName,increment,zipDirectories};
+  root.Naming={defaults,labels,templates,metaStages,fieldsFor,clone,today,validDate,shortDate,clean,getInitial,validateSettings,isIncluded,activeFields,buildBase,formatVersion,parseVersion,versionInfo,nextVersion,versionChoices,build,folderPaths,outputFolderName,normalizeHistory,findRecorded,recordName,increment,zipDirectories};
 })(globalThis);
 
 </script>
@@ -241,8 +281,9 @@
   const paths={folder:'M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z',film:'M4 3h16v18H4z M4 8h16 M4 16h16 M8 3v18 M16 3v18',project:'m9 3 3 5 3-5 3 5 3-5v18H3V3l3 5Z M8 12h8 M8 16h5',upload:'M12 16V3m-4 4 4-4 4 4 M4 15v5h16v-5',layers:'m12 3 9 5-9 5-9-5Z M3 12l9 5 9-5 M3 16l9 5 9-5',history:'M3 11a9 9 0 1 1 3 7 M3 4v7h7 M12 7v5l3 2',settings:'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8 M9 3h6l1 3 3 1 2 4-2 2 1 4-4 2-3-1-3 1-4-2 1-4-2-2 2-4 3-1Z',sliders:'M4 7h8m4 0h4 M4 17h3m4 0h9 M12 4v6 M7 14v6',help:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18 M9 9a3 3 0 1 1 4 3c-1 1-1 1-1 2 M12 17h.01',reset:'M3 10a9 9 0 1 1 2 8 M3 4v6h6',lightbulb:'M9 18h6 M10 21h4 M8 14a6 6 0 1 1 8 0c-1 1-1 2-1 3H9c0-1 0-2-1-3Z',copy:'M8 8h12v13H8z M16 8V3H3v13h5',check:'m5 12 4 4L19 6',chevron:'m7 10 5 5 5-5',calendar:'M4 5h16v16H4Z M4 10h16 M8 3v4 M16 3v4',close:'m6 6 12 12 M6 18 18 6',download:'M12 3v12m-4-4 4 4 4-4 M4 16v5h16v-5',file:'M5 3h9l5 5v13H5z M14 3v6h5',link:'m10 8 3-3a4 4 0 0 1 6 6l-3 3 M14 16l-3 3a4 4 0 0 1-6-6l3-3 M9 15l6-6',info:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18 M12 10v6 M12 7h.01',arrowLeft:'m14 6-6 6 6 6',arrowRight:'m10 6 6 6-6 6'};
   const icon=(name)=>`<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="${paths[name]||paths.file}"/></svg>`;
   const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const meta={folder:{title:'폴더명',sub:'촬영 원본 · 폴더 구조',icon:'folder',badge:'FOLDER',intro:'촬영 날짜와 브랜드를 고르면, 촬영용 폴더 구조까지 한 번에 완성돼요.'},color:{title:'색보정 파일명',sub:'색보정을 마친 최종 소스',icon:'film',badge:'COLOR GRADED',intro:'촬영 유형과 장면 설명을 선택해 색보정이 완료된 소스 이름을 만드세요.'},project:{title:'프로젝트명',sub:'프리미어 편집 프로젝트',icon:'project',badge:'PROJECT',intro:'제목, 버전, 작업자를 정리해 프리미어 프로젝트 이름을 만드세요.'},meta:{title:'메타 업로드용',sub:'광고 소재 · B / H / C',icon:'upload',badge:'META UPLOAD',intro:'주소구와 B·H·C 코드를 선택해 업로드할 광고 소재 이름을 만드세요.'}};
+  const meta={folder:{title:'폴더명',sub:'촬영 원본 · 폴더 구조',icon:'folder',badge:'FOLDER',intro:'촬영 날짜와 브랜드를 고르면, 촬영용 폴더 구조까지 한 번에 완성돼요.'},color:{title:'색보정 파일명',sub:'색보정을 마친 최종 소스',icon:'film',badge:'COLOR GRADED',intro:'촬영 유형과 장면 설명을 선택해 색보정이 완료된 소스 이름을 만드세요.'},project:{title:'프로젝트명',sub:'프리미어 편집 프로젝트',icon:'project',badge:'PROJECT',intro:'제목, 버전, 작업자를 정리해 프리미어 프로젝트 이름을 만드세요.'},meta:{title:'메타 업로드용',sub:'캠페인 · 세트 · 소재',icon:'upload',badge:'META UPLOAD',intro:'캠페인, 세트, 소재 이름을 3단계로 제작합니다.'}};
   const hints={brand:'9개 브랜드 또는 직접 입력',category:'인서트 · 시즐 · 연출 등',middle:'예: 제품클로즈업, 조리과정',final:'예: 정면, 탑뷰, 슬로모션',title:'영상 또는 프로젝트의 제목',appeal:'광고의 핵심 소구 내용',b:'B01부터 선택 · 직접 입력 가능',h:'H01부터 선택 · 직접 입력 가능',c:'C01부터 선택 · 직접 입력 가능',version:'예: v01, v02',worker:'프로젝트를 작업한 이름'};
+  Object.assign(hints,{meta_product:'제품을 선택하거나 직접 입력',meta_phase:'테스트 또는 위너',meta_audience:'오픈 또는 타겟',meta_objective:'판매 또는 트래픽 · 앞 항목과 붙여 표기',meta_promotion:'예: 비밀링크 · 프로모션명을 직접 추가 가능',meta_media:'이미지 또는 영상',meta_creative:'소재를 구분하는 이름 · 직접 입력 가능'});
   const KEY='baroyam-naming-v1',HISTORY_KEY='baroyam-naming-history-v1';
   let state=N.getInitial(),date=N.today(),storageBroken=false,historyStorageBroken=false,loadBroken=false;
   try {
@@ -251,7 +292,7 @@
       for(const k of Object.keys(state.options)) if(typeof saved.values?.[k]==='string'&&saved.values[k].length<=500)state.values[k]=saved.values[k];
       if(meta[saved.type])state.type=saved.type;
       if(Array.isArray(saved.cameras))state.cameras=[...new Set(saved.cameras.filter(v=>typeof v==='string'&&N.clean(v)&&v.length<150))].slice(0,50);
-      for(const type of ['color','project','meta'])if(['','.mp4','.mov','.mxf','.prproj'].includes(saved.extensions?.[type]))state.extensions[type]=saved.extensions[type];
+      for(const type of ['color','project'])if(['','.mp4','.mov','.mxf','.prproj'].includes(saved.extensions?.[type]))state.extensions[type]=saved.extensions[type];
       state.history=N.normalizeHistory(saved.history);
     }
   }catch(e){loadBroken=true;}
@@ -289,8 +330,8 @@
     return `<div class="field ${enabled?'':'is-excluded'}" data-field="date">${fieldHeader('date')}<button class="date-button" id="date-button" aria-labelledby="date-label date-value" aria-haspopup="dialog" aria-expanded="false" ${enabled?'':'disabled'}><span id="date-value">${N.shortDate(date)}</span>${icon('calendar')}</button><div class="field-hint">${enabled?`${date.replaceAll('-','.')} · 한국 시간 기준`:'파일명에서 제외됩니다.'}</div></div>`;
   }
   function renderFields(){
-    $('#fields').innerHTML=state.templates[state.type].filter(k=>k!=='version').map((k,i)=>k==='date'?dateMarkup(i):comboMarkup(k,i)).join('');
-    if(!state.templates[state.type].length)$('#fields').innerHTML='<p class="empty-fields">등록된 항목이 없습니다. 드롭다운 편집 → 이름 구성 편집에서 추가해 주세요.</p>';
+    $('#fields').innerHTML=N.fieldsFor(state,state.type).map((k,i)=>k==='date'?dateMarkup(i):comboMarkup(k,i)).join('');
+    if(!N.fieldsFor(state,state.type).length)$('#fields').innerHTML='<p class="empty-fields">등록된 항목이 없습니다. 드롭다운 편집 → 이름 구성 편집에서 추가해 주세요.</p>';
     $$('[data-include]').forEach(input=>input.onchange=()=>{const key=input.dataset.include;closePopovers();state.included[state.type][key]=input.checked;persist();renderFields();renderResult();$(`[data-include="${key}"]`)?.focus();});
     $$('[data-edit-list]').forEach(button=>button.onclick=()=>{settingsKey=button.dataset.editList;settingsType=state.type;settingsTab='options';openSettings();});
     $$('#fields .combo input').forEach(input=>{
@@ -300,7 +341,7 @@
     });
     $$('#fields .combo-toggle').forEach(button=>button.onclick=()=>{const key=button.dataset.key;if(comboKey===key){closePopovers();return;}const input=$(`#input-${key}`);input.focus();openCombo(key,false);});
     if($('#date-button'))$('#date-button').onclick=()=>{if($('.calendar')){closePopovers();return;}closePopovers();calendarMonth=new Date(`${date}T12:00:00Z`);renderCalendar();};
-    for(const k of state.templates[state.type])if(k!=='date')updateHint(k);
+    for(const k of N.fieldsFor(state,state.type))if(k!=='date')updateHint(k);
   }
   function updateHint(key){const el=$(`#hint-${key}`);if(!el)return;if(!N.isIncluded(state,state.type,key)){el.classList.remove('changed');el.textContent='파일명에서 제외됩니다.';return;}const raw=String(state.values[key]||'');const changed=raw!==N.clean(raw)&&raw.trim()!=='';el.classList.toggle('changed',changed);el.textContent=changed?`정리된 값: ${N.clean(raw)||'입력이 필요해요'}`:key==='brand'?`${state.options.brand.length}개 브랜드 · 직접 입력 가능`:(hints[key]||'목록 선택 또는 직접 입력');}
   function openCombo(key,filter){
@@ -338,34 +379,58 @@
     $('#add-camera').onclick=add;$('#new-camera').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();add();}};
   }
   function renderExtension(){
-    const host=$('#extension-section');if(state.type==='folder'){host.innerHTML='';return;}
+    const host=$('#extension-section');if(state.type==='folder'||state.type==='meta'){host.innerHTML='';return;}
     const options=state.type==='project'?['','.prproj']:['','.mp4','.mov','.mxf'];
     if(!options.includes(state.extensions[state.type]))state.extensions[state.type]='';
     host.innerHTML=`<div class="extension-row"><label for="extension">확장자</label><small>필요할 때만 붙이세요</small><select id="extension">${options.map(v=>`<option value="${v}" ${state.extensions[state.type]===v?'selected':''}>${v||'붙이지 않음'}</option>`).join('')}</select></div>`;
     $('#extension').onchange=e=>{state.extensions[state.type]=e.target.value;persist();renderResult();};
   }
+function changeMetaStage(stage){
+  if(!Object.hasOwn(N.metaStages,stage))return;
+  closePopovers();state.metaStage=stage;versionOverride=null;persist();render();
+}
+function renderMetaStages(){
+  const host=$('#meta-stage-nav');host.hidden=state.type!=='meta';
+  if(host.hidden){host.innerHTML='';return;}
+  host.innerHTML=`<div class="meta-stage-heading"><h2>메타 이름 제작</h2><p>공통 항목은 3단계에서 공유됩니다. 각 단계의 이름을 복사해 사용하세요.</p></div><div class="meta-stage-tabs" role="group" aria-label="메타 이름 제작 단계">${Object.entries(N.metaStages).map(([key,stage],i)=>`<button data-meta-stage="${key}" class="${state.metaStage===key?'selected':''}" aria-pressed="${state.metaStage===key}"><span>${i+1}</span><strong>${stage.title} 제작</strong></button>`).join('')}</div>`;
+  host.querySelectorAll('[data-meta-stage]').forEach(button=>button.onclick=()=>changeMetaStage(button.dataset.metaStage));
+}
+function renderMetaStageActions(){
+  const host=$('#meta-stage-actions');if(state.type!=='meta'){host.innerHTML='';return;}
+  const entries=Object.entries(N.metaStages),index=entries.findIndex(([key])=>key===state.metaStage);
+  host.innerHTML=`<div class="meta-stage-actions"><button class="outline-button" id="meta-stage-prev" ${index===0?'disabled':''}>이전 단계</button><span>${index+1} / 3</span><button class="green-button" id="meta-stage-next" ${index===2?'disabled':''}>다음 단계</button></div>`;
+  $('#meta-stage-prev').onclick=()=>changeMetaStage(entries[index-1][0]);$('#meta-stage-next').onclick=()=>changeMetaStage(entries[index+1][0]);
+}
   function plannedResult(){
     const type=state.type,base=N.buildBase(state,type,date),key=`${type}:${base.name}`;
+    if(type==='meta')return {...N.build(state,type,date),suggested:'',manual:false,key};
     if(versionOverride&&versionOverride.key!==key)versionOverride=null;
     const suggested=N.nextVersion(state.history,base.name),selected=versionOverride?.value||suggested;
     return {...N.build(state,type,date,selected),suggested,manual:!!versionOverride,key};
   }
   function renderVersionControl(result){
     const host=$('#result-version-section');
+    if(state.type==='meta'){host.innerHTML='<p class="meta-naming-note">메타 이름에는 버전·작업자·확장자를 붙이지 않습니다.</p>';return;}
     const choices=N.versionChoices(state.history,result.baseName,result.suggested,result.version);
     host.innerHTML=`<div class="result-version-row"><label for="result-version">버전 ${result.manual?'<span class="version-manual">직접 수정</span>':'<span class="version-auto">자동</span>'}</label><select id="result-version" aria-label="완성된 파일명 버전" ${N.buildBase(state,state.type,date).ready?'':'disabled'}><option value="auto" ${result.manual?'':'selected'}>자동 · ${esc(result.suggested)}</option><optgroup label="버전 직접 수정">${choices.map(v=>`<option value="${v}" ${result.manual&&v===result.version?'selected':''}>${v}</option>`).join('')}</optgroup></select></div><p class="result-version-help">${result.manual?'선택한 버전으로 복사합니다. 기존 이름과 같으면 중복 안내가 표시됩니다.':'제작 기록의 마지막 버전 +1을 자동 제안합니다. 복사 후 다음 번호가 준비됩니다.'}</p>${lastCopiedName?`<div class="last-copied">최근 복사·생성 <span>${esc(lastCopiedName)}</span></div>`:''}`;
     $('#result-version').onchange=e=>{versionOverride=e.target.value==='auto'?null:{key:result.key,value:e.target.value};renderResult();};
   }
+function renderMetaSummary(panel){
+  const results=Object.entries(N.metaStages).map(([key,stage])=>({key,stage,result:N.build({...state,metaStage:key},'meta',date)}));
+  panel.innerHTML=`<div class="structure-head"><h3>${icon('layers')}3단계 이름 미리보기</h3></div><div class="meta-result-list">${results.map(({key,stage,result:entry})=>`<div class="meta-result-item ${key===state.metaStage?'active':''}"><div class="meta-result-item-head"><strong>${stage.title}</strong><button class="icon-button" data-copy-meta="${key}" aria-label="${stage.title} 복사" ${entry.ready?'':'disabled'}>${icon('copy')}</button></div><p>${esc(entry.name||'포함할 항목을 선택해 주세요.')}</p></div>`).join('')}</div><p class="meta-rule-note">오픈/타겟과 판매/트래픽은 붙여 씁니다. 비밀링크는 프로모션명 선택값입니다.</p>`;
+  panel.querySelectorAll('[data-copy-meta]').forEach(button=>button.onclick=()=>{const entry=results.find(r=>r.key===button.dataset.copyMeta);requestCopy(entry.result.name,'meta',{baseName:entry.result.baseName,version:0,metaStage:entry.key});});
+}
   function renderResult(){
     const type=state.type,result=plannedResult(),m=meta[type];
-    $('#result-title').textContent=type==='folder'?'완성된 폴더명':type==='project'?'완성된 프로젝트명':'완성된 파일명';
-    $('#preview-badge').textContent=m.badge;
+    $('#result-title').textContent=type==='meta'?`완성된 ${N.metaStages[state.metaStage].title}`:type==='folder'?'완성된 폴더명':type==='project'?'완성된 프로젝트명':'완성된 파일명';
+    $('#preview-badge').textContent=type==='meta'?N.metaStages[state.metaStage].badge:m.badge;
     $('#filename').innerHTML=result.parts.length?result.parts.map((p,i)=>`${i?'<span class="separator">_</span>':''}<span class="${p.value?'':'placeholder'}">${esc(p.display)}</span>`).join('')+`<span>${esc(result.ext)}</span>`:'<span class="placeholder">포함할 항목을 체크해 주세요.</span>';
     renderVersionControl(result);
     $('#result-length').textContent=`${Array.from(result.name).length}자 · ${result.byteLength} bytes`;
     $('#result-status').textContent=result.ready?'✓ 복사할 준비가 됐어요':result.errors[0];$('#result-status').classList.toggle('error',!result.ready);
-    $('#copy-button').disabled=!result.ready||copyPending;$('#copy-button').innerHTML=`${icon('copy')}<span>${type==='folder'?'폴더명':type==='project'?'프로젝트명':'파일명'} 복사하기</span><span class="button-arrow">↗</span>`;
+    $('#copy-button').disabled=!result.ready||copyPending;$('#copy-button').innerHTML=`${icon('copy')}<span>${type==='meta'?N.metaStages[state.metaStage].title:type==='folder'?'폴더명':type==='project'?'프로젝트명':'파일명'} 복사하기</span><span class="button-arrow">↗</span>`;
     const panel=$('#structure-panel');
+    if(type==='meta'){renderMetaSummary(panel);return;}
     if(type==='folder'){
       const output=N.outputFolderName(state,date);
       const cameras=[...new Set(state.cameras.map(N.clean).filter(Boolean))];
@@ -373,12 +438,17 @@
       $('#download-folders').onclick=()=>{refreshHistory();const current=plannedResult();if(!current.ready){toast(current.errors[0]);return;}const paths=N.folderPaths(state,date,current.version);if(paths.some(p=>p.split('/').some(segment=>new TextEncoder().encode(segment).length>240))){toast('기기명 또는 폴더명을 더 짧게 입력해 주세요.');return;}download(N.zipDirectories(paths),`${current.name}.zip`);addHistory(current.name,'folder',{baseName:current.baseName,version:current.versionNumber});versionOverride=null;lastCopiedName=current.name;renderResult();toast('폴더 구조를 다운로드하고 버전을 기록했습니다.');};
     }else{
       const formula=N.activeFields(state,type).map(k=>`(${esc(state.labels[k]||N.labels[k])})`).concat(N.activeFields(state,type).length?['(자동 버전)']:[]).join('<span>_</span>');
-      const note=type==='project'?'프리미어에서 저장할 때 98_project 폴더를 선택하고, 만든 이름을 붙여넣으세요.':type==='color'?'99_output 안의 색보정 폴더에 최종 소스를 저장하세요.':'주소구와 B·H·C 코드, 버전을 함께 기록해 광고 소재를 구분하세요.';
+      const note=type==='project'?'프리미어에서 저장할 때 98_project 폴더를 선택하고, 만든 이름을 붙여넣으세요.':type==='color'?'99_output 안의 색보정 폴더에 최종 소스를 저장하세요.':'캠페인·세트·소재 이름을 구분해 사용하세요.';
       panel.innerHTML=`<div class="structure-head"><h3>${icon('link')}이름 구성 규칙</h3><span>${N.activeFields(state,type).length}개 + 자동 버전</span></div><div class="formula">${formula||'체크한 항목이 없습니다.'}</div><div class="detail-note">${icon('info')}<span>${note}</span></div><p class="structure-caption">구분자는 밑줄(_) · 사용할 수 없는 문자는 - 로 정리해요.</p>`;
 
     }
   }
-  function render(){renderTabs();$('#form-heading').textContent=state.type==='folder'?'기본 정보 선택':'파일 정보 선택';$('#form-intro').textContent='체크한 항목으로 이름을 만들고, 버전은 제작 기록에 따라 자동으로 붙습니다.';renderFields();renderCameras();renderExtension();renderResult();}
+function render(){
+  renderTabs();renderMetaStages();
+  $('#form-heading').textContent=state.type==='meta'?N.metaStages[state.metaStage].title+' 제작':state.type==='folder'?'기본 정보 선택':'파일 정보 선택';
+  $('#form-intro').textContent=state.type==='meta'?'날짜·제품·운영 구분·타겟·목적·프로모션은 단계 간 공유됩니다. 목록 선택 또는 직접 입력을 사용하세요.':'체크한 항목으로 이름을 만들고, 버전은 제작 기록에 따라 자동으로 붙습니다.';
+  renderFields();renderCameras();renderExtension();renderMetaStageActions();renderResult();
+}
   function download(blob,name){const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);}
   function addHistory(name,type=state.type,details={}){refreshHistory();state.history=N.recordName(state.history,name,type,Date.now(),details);return saveHistory();}
   async function copyText(text){
@@ -391,7 +461,7 @@
     try{
       if(!await copyText(name))return false;
       const saved=addHistory(name,type,details);versionOverride=null;lastCopiedName=name;
-      toast(saved?`${N.formatVersion(N.versionInfo({name,...details}).version||1)} 복사 및 기록 완료 · 다음 자동 버전이 준비되었습니다.`:'복사했지만 기록 저장에 실패했습니다. 브라우저 저장 공간을 확인해 주세요.');
+      toast(saved?(type==='meta'?'메타 이름을 복사하고 제작 기록에 저장했습니다.':`${N.formatVersion(N.versionInfo({name,...details}).version||1)} 복사 및 기록 완료 · 다음 자동 버전이 준비되었습니다.`):'복사했지만 기록 저장에 실패했습니다. 브라우저 저장 공간을 확인해 주세요.');
       return true;
     }finally{copyPending=false;renderResult();}
   }
@@ -410,14 +480,14 @@
   async function copyCurrent(){
     if(copyRequestPending||copyPending)return;
     copyRequestPending=true;
-    const run=async()=>{refreshHistory();const result=plannedResult();renderResult();if(!result.ready){toast(result.errors[0]);return;}await requestCopy(result.name,state.type,{baseName:result.baseName,version:result.versionNumber});};
+    const run=async()=>{refreshHistory();const result=plannedResult();renderResult();if(!result.ready){toast(result.errors[0]);return;}await requestCopy(result.name,state.type,{baseName:result.baseName,version:result.versionNumber,metaStage:state.type==='meta'?state.metaStage:''});};
     try{if(navigator.locks?.request)await navigator.locks.request('baroyam-auto-version-copy',run);else await run();}
     finally{copyRequestPending=false;}
   }
   function showModal(title,description,body){closePopovers();const modal=$('#modal');$('#modal-content').innerHTML=`<div class="modal-head"><div><h2>${title}</h2><p>${description}</p></div><button class="icon-button" id="close-modal" aria-label="닫기">${icon('close')}</button></div><div class="modal-body">${body}</div>`;$('#close-modal').onclick=()=>modal.close();if(!modal.open)modal.showModal();}
   function settingsFooter(){return `<div class="settings-foot"><p>변경 사항은 이 브라우저에 자동 저장돼요. 다른 기기에서는 설정 파일을 내보낸 뒤 가져오세요.</p><button class="outline-button" id="export-settings">설정 내보내기</button><button class="outline-button" id="import-settings">설정 가져오기</button><input id="import-file" type="file" accept="application/json,.json" hidden><button class="done-button" id="settings-done">편집 완료</button></div>`;}
   function openSettings(){
-    const keys=Object.keys(state.options).filter(k=>k!=='version');if(!keys.includes(settingsKey))settingsKey='brand';
+    const keys=Object.keys(state.options).filter(k=>!['version','appeal','b','h','c'].includes(k));if(!keys.includes(settingsKey))settingsKey='brand';
     const tabs=`<div class="modal-tabs"><button id="options-tab" class="${settingsTab==='options'?'selected':''}">선택 항목 관리</button><button id="template-tab" class="${settingsTab==='template'?'selected':''}">이름 구성 편집</button></div>`;
     let content='';
     if(settingsTab==='options'){
@@ -452,12 +522,12 @@
     $$('[data-move]').forEach(b=>b.onclick=()=>{const i=Number(b.dataset.move),next=i+Number(b.dataset.direction),arr=state.templates[settingsType];if(next<0||next>=arr.length)return;[arr[i],arr[next]]=[arr[next],arr[i]];settingsChanged();openSettings();});
     $$('[data-remove-field]').forEach(b=>b.onclick=()=>{state.templates[settingsType].splice(Number(b.dataset.removeField),1);settingsChanged();openSettings();});
     if($('#add-existing'))$('#add-existing').onclick=()=>{const key=$('#existing-field').value;if(!key)return;if(state.templates[settingsType].length>=20){toast('이름 구성은 최대 20개 항목까지 가능해요.');return;}state.templates[settingsType].push(key);state.included[settingsType][key]=true;settingsChanged();openSettings();};
-    if($('#add-custom'))$('#add-custom').onclick=()=>{const label=$('#custom-label').value.trim(),values=[...new Set($('#custom-options').value.split('\n').map(v=>v.trim()).filter(Boolean))];if(!label){toast('새 드롭다운의 항목명을 입력해 주세요.');return;}if(Object.keys(state.options).length>=60||state.templates[settingsType].length>=20){toast('드롭다운 개수 제한에 도달했어요.');return;}if(values.length>200||values.some(v=>v.length>150)){toast('선택 항목은 200개 이하, 각 150자 이하로 입력해 주세요.');return;}const key=`custom_${Date.now()}_${Math.floor(Math.random()*10000)}`;state.options[key]=values;state.labels[key]=label;state.values[key]=values[0]||'';state.templates[settingsType].push(key);state.included[settingsType][key]=true;settingsChanged();openSettings();toast('새 드롭다운을 추가했어요.');};
+    if($('#add-custom'))$('#add-custom').onclick=()=>{const label=$('#custom-label').value.trim(),values=[...new Set($('#custom-options').value.split('\n').map(v=>v.trim()).filter(Boolean))];if(!label){toast('새 드롭다운의 항목명을 입력해 주세요.');return;}if(Object.keys(state.options).length>=75||state.templates[settingsType].length>=20){toast('드롭다운 개수 제한에 도달했어요.');return;}if(values.length>200||values.some(v=>v.length>150)){toast('선택 항목은 200개 이하, 각 150자 이하로 입력해 주세요.');return;}const key=`custom_${Date.now()}_${Math.floor(Math.random()*10000)}`;state.options[key]=values;state.labels[key]=label;state.values[key]=values[0]||'';state.templates[settingsType].push(key);state.included[settingsType][key]=true;settingsChanged();openSettings();toast('새 드롭다운을 추가했어요.');};
   }
   function bindSettingsFiles(){
-    $('#export-settings').onclick=()=>{const data={format:'baroyam-naming-settings',version:3,schemaVersion:3,options:state.options,labels:state.labels,templates:state.templates,included:state.included};download(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),`바로얌_파일명설정_${N.shortDate(N.today())}.json`);toast('드롭다운 설정을 내보냈어요.');};
+    $('#export-settings').onclick=()=>{const data={format:'baroyam-naming-settings',version:4,schemaVersion:4,metaStage:state.metaStage,options:state.options,labels:state.labels,templates:state.templates,included:state.included};download(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),`바로얌_파일명설정_${N.shortDate(N.today())}.json`);toast('드롭다운 설정을 내보냈어요.');};
     $('#import-settings').onclick=()=>$('#import-file').click();
-    $('#import-file').onchange=async e=>{const file=e.target.files[0];if(!file)return;try{if(file.size>200000)throw Error('설정 파일은 200KB 이하만 가져올 수 있어요.');const obj=JSON.parse(await file.text());if(obj.format!=='baroyam-naming-settings'||![1,2,3].includes(obj.version))throw Error('바로얌 파일명 설정 파일을 선택해 주세요.');const incoming=N.validateSettings(obj);if(!window.confirm('현재 드롭다운 목록과 이름 구성을 가져온 설정으로 바꿀까요? 최근 기록은 유지됩니다.'))return;const history=state.history,type=state.type;state=incoming;state.history=history;state.type=type;persist();render();openSettings();toast('설정 파일을 가져왔어요.');}catch(err){toast(err instanceof SyntaxError?'설정 파일의 JSON 형식이 올바르지 않아요.':err.message);}};
+    $('#import-file').onchange=async e=>{const file=e.target.files[0];if(!file)return;try{if(file.size>200000)throw Error('설정 파일은 200KB 이하만 가져올 수 있어요.');const obj=JSON.parse(await file.text());if(obj.format!=='baroyam-naming-settings'||![1,2,3,4].includes(obj.version))throw Error('바로얌 파일명 설정 파일을 선택해 주세요.');const incoming=N.validateSettings(obj);if(!window.confirm('현재 드롭다운 목록과 이름 구성을 가져온 설정으로 바꿀까요? 최근 기록은 유지됩니다.'))return;const history=state.history,type=state.type;state=incoming;state.history=history;state.type=type;persist();render();openSettings();toast('설정 파일을 가져왔어요.');}catch(err){toast(err instanceof SyntaxError?'설정 파일의 JSON 형식이 올바르지 않아요.':err.message);}};
   }
   function openHistory(){
     refreshHistory();historyQuery='';historyPage=0;
@@ -472,19 +542,19 @@
     const pages=Math.max(1,Math.ceil(matches.length/pageSize));historyPage=Math.min(historyPage,pages-1);
     const items=matches.slice(historyPage*pageSize,(historyPage+1)*pageSize);
     $('#history-summary').textContent=`전체 ${state.history.length}개 · 검색 결과 ${matches.length}개`;
-    $('#history-list').innerHTML=items.length?items.map((h,i)=>`<div class="history-item"><div><small>${meta[h.type].title} · ${new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'}).format(h.lastCopied)} · ${h.copies}회</small><p>${esc(h.name)}</p></div><button class="icon-button" data-history="${i}" aria-label="${esc(h.name)} 복사">${icon('copy')}</button></div>`).join(''):'<div class="history-empty">'+(historyQuery?'검색 결과가 없습니다.':'아직 제작 기록이 없습니다.<br>이름을 복사하면 자동 기록됩니다.')+'</div>';
-    $$('[data-history]').forEach(b=>b.onclick=()=>{const h=items[Number(b.dataset.history)];requestCopy(h.name,h.type,{baseName:h.baseName,version:h.version});});
+    $('#history-list').innerHTML=items.length?items.map((h,i)=>`<div class="history-item"><div><small>${h.type==='meta'&&N.metaStages[h.metaStage]?N.metaStages[h.metaStage].title:meta[h.type].title} · ${new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'}).format(h.lastCopied)} · ${h.copies}회</small><p>${esc(h.name)}</p></div><button class="icon-button" data-history="${i}" aria-label="${esc(h.name)} 복사">${icon('copy')}</button></div>`).join(''):'<div class="history-empty">'+(historyQuery?'검색 결과가 없습니다.':'아직 제작 기록이 없습니다.<br>이름을 복사하면 자동 기록됩니다.')+'</div>';
+    $$('[data-history]').forEach(b=>b.onclick=()=>{const h=items[Number(b.dataset.history)];requestCopy(h.name,h.type,{baseName:h.baseName,version:h.version,metaStage:h.metaStage});});
     $('#history-pagination').innerHTML=pages>1?`<button class="outline-button" id="history-prev" ${historyPage===0?'disabled':''}>이전</button><span>${historyPage+1} / ${pages}</span><button class="outline-button" id="history-next" ${historyPage===pages-1?'disabled':''}>다음</button>`:'';
     if($('#history-prev'))$('#history-prev').onclick=()=>{historyPage--;renderHistoryList();};if($('#history-next'))$('#history-next').onclick=()=>{historyPage++;renderHistoryList();};
   }
-  function openGuide(){showModal('파일명 규칙 안내','체크한 항목만 이름에 포함됩니다. 아래는 모든 항목을 체크한 기본 구성입니다.',`<div class="guide-card"><h3>01. 촬영 폴더</h3><p><code>(날짜)_(브랜드명)_촬영원본_(자동 버전)</code><br>01_camera / 02_audio / 98_project / 99_output<br>01_camera 안에 선택한 기기명 폴더가 생성돼요.<br>99_output의 색보정 폴더명에도 체크한 항목만 반영됩니다.</p></div><div class="guide-card"><h3>02. 색보정 완료 파일</h3><p><code>(브랜드명)_(촬영 유형)_(중간설명)_(최종설명)_(자동 버전)</code><br>인서트 · 시즐 · 연출 · 후킹 · 상황극 · 배우연기 · ai활용</p></div><div class="guide-card"><h3>03. 프리미어 프로젝트</h3><p><code>(날짜)_(브랜드명)_(제목)_(작업자)_(자동 버전)</code><br>실제 .prproj 파일은 프리미어에서 98_project 폴더에 저장하세요.</p></div><div class="guide-card"><h3>04. 메타 업로드용 파일</h3><p><code>(날짜)_(브랜드명)_(제목)_(주소구)_(B 코드)_(H 코드)_(C 코드)_(작업자)_(자동 버전)</code></p></div><div class="guide-bottom">날짜는 한국 시간 기준 오늘이 기본값이며, 2026년 10월 19일은 <strong>261019</strong>로 표시돼요.<br>각 항목 안의 밑줄과 파일명에 사용할 수 없는 문자( / &#92; : * ? &quot; &lt; &gt; | )는 - 로 바꿔요.<br>버전은 모든 유형의 이름 끝에 자동으로 붙고, 확장자는 그 뒤에 붙습니다. 처음은 v01, 같은 이름은 기록된 최대 버전 +1입니다. 완성된 파일명 칸에서 버전을 직접 수정할 수 있습니다.<br>확장자는 필요한 경우에만 선택하세요. 이 도구는 이름과 빈 폴더 구조를 만들며 실제 영상의 이름은 직접 바꿔야 해요.<br>드롭다운과 기록은 브라우저별로 저장돼요. 팀원과 목록을 맞추려면 설정 내보내기·가져오기를 이용하세요.</div>`);}
+  function openGuide(){showModal('파일명 규칙 안내','체크한 항목만 이름에 포함됩니다. 아래는 모든 항목을 체크한 기본 구성입니다.',`<div class="guide-card"><h3>01. 촬영 폴더</h3><p><code>(날짜)_(브랜드명)_촬영원본_(자동 버전)</code><br>01_camera / 02_audio / 98_project / 99_output<br>01_camera 안에 선택한 기기명 폴더가 생성돼요.<br>99_output의 색보정 폴더명에도 체크한 항목만 반영됩니다.</p></div><div class="guide-card"><h3>02. 색보정 완료 파일</h3><p><code>(브랜드명)_(촬영 유형)_(중간설명)_(최종설명)_(자동 버전)</code><br>인서트 · 시즐 · 연출 · 후킹 · 상황극 · 배우연기 · ai활용</p></div><div class="guide-card"><h3>03. 프리미어 프로젝트</h3><p><code>(날짜)_(브랜드명)_(제목)_(작업자)_(자동 버전)</code><br>실제 .prproj 파일은 프리미어에서 98_project 폴더에 저장하세요.</p></div><div class="guide-card"><h3>04. 메타 업로드용 · 3단계</h3><p><strong>캠페인</strong><br><code>261128_이응떡볶이_테스트_오픈판매_비밀링크</code><br><strong>세트</strong><br><code>261128_이응떡볶이_테스트_오픈판매_비밀링크_이미지</code><br><strong>소재</strong><br><code>261128_이응떡볶이_테스트_오픈판매_비밀링크_영상_소재명</code><br>소재 유형은 이미지/영상 중 선택합니다. 타겟과 목적은 붙여 쓰며, 비밀링크는 프로모션명입니다. 메타 이름에는 버전·작업자·확장자를 붙이지 않습니다.</p></div><div class="guide-bottom">날짜는 한국 시간 기준 오늘이 기본값이며, 2026년 10월 19일은 <strong>261019</strong>로 표시돼요.<br>각 항목 안의 밑줄과 파일명에 사용할 수 없는 문자( / &#92; : * ? &quot; &lt; &gt; | )는 - 로 바꿔요.<br>메타를 제외한 폴더·색보정·프로젝트 이름에는 자동 버전이 붙고, 확장자는 그 뒤에 붙습니다. 처음은 v01, 같은 이름은 기록된 최대 버전 +1입니다. 완성된 파일명 칸에서 버전을 직접 수정할 수 있습니다.<br>확장자는 필요한 경우에만 선택하세요. 이 도구는 이름과 빈 폴더 구조를 만들며 실제 영상의 이름은 직접 바꿔야 해요.<br>드롭다운과 기록은 브라우저별로 저장돼요. 팀원과 목록을 맞추려면 설정 내보내기·가져오기를 이용하세요.</div>`);}
   hydrateIcons();
   $('#home-nav').onclick=()=>{if($('#modal').open)$('#modal').close();window.scrollTo({top:0,behavior:'smooth'});};
   $('#history-nav').onclick=openHistory;
   for(const id of ['settings-nav','top-settings'])$(`#${id}`).onclick=()=>{settingsType=state.type;openSettings();};
   for(const id of ['guide-nav','rule-help'])$(`#${id}`).onclick=openGuide;
   $('#copy-button').onclick=e=>{if(e.detail>1)return;copyCurrent();};
-  $('#reset-inputs').onclick=()=>{versionOverride=null;for(const key of state.templates[state.type])if(key!=='date')state.values[key]=state.options[key]?.[0]||'';date=N.today();state.extensions[state.type]='';if(state.type==='folder')state.cameras=state.options.camera.slice(0,1);closePopovers();persist();render();toast('현재 유형의 입력을 초기화했어요.');};
+  $('#reset-inputs').onclick=()=>{versionOverride=null;for(const key of N.fieldsFor(state,state.type))if(key!=='date')state.values[key]=state.options[key]?.[0]||'';date=N.today();state.extensions[state.type]='';if(state.type==='folder')state.cameras=state.options.camera.slice(0,1);closePopovers();persist();render();toast('현재 유형의 입력을 초기화했어요.');};
   document.addEventListener('pointerdown',e=>{if(!e.target.closest('.combo,.calendar,.date-button'))closePopovers();});
   document.addEventListener('keydown',e=>{if(e.key==='Escape')closePopovers();if((e.metaKey||e.ctrlKey)&&e.key==='Enter'&&!e.isComposing&&!$('#modal').open){e.preventDefault();copyCurrent();}});
   $('#modal').addEventListener('click',e=>{if(e.target===$('#modal')){const rect=$('#modal').getBoundingClientRect();if(e.clientX<rect.left||e.clientX>rect.right||e.clientY<rect.top||e.clientY>rect.bottom)$('#modal').close();}});
